@@ -1,0 +1,41 @@
+name: Peppy Store PS5
+on:
+  push:
+    branches: [peppy-ps5-preview]
+    paths: ["ps5/**", ".github/workflows/peppy-ps5.yml", "apps.json", "peppy-icon0-1.png"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            ps5
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Gerar catálogo e compilar a prévia nativa de PS5
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libqrencode4
+          bash ps5/build.sh
+      - name: Guardar PKG e SHA-256 somente nesta execução
+        uses: actions/upload-artifact@v4
+        with:
+          name: Peppy-Store-PS5-PPSA98753
+          path: |
+            ps5/out/*.pkg
+            ps5/out/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Peppy-PS5-pasta
+          path: ps5/out/module/
+          if-no-files-found: error
+          retention-days: 14
