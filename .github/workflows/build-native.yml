@@ -4,6 +4,7 @@ name: Build Peppy Store Native
 on:
   workflow_dispatch:
   push:
+    branches-ignore: ["peppy-ps5-preview"]
     paths:
       - "native/**"
       - "peppy-icon0-1.png"
@@ -232,6 +233,7 @@ jobs:
           if-no-files-found: error
 
       - name: Publish Peppy Store GitHub Release
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -1,0 +1,6 @@
+bin/
+obj/
+out/
+sce_sys/icon0.png
+Generated.cs
+__pycache__/
