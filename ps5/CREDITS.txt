@@ -1,0 +1,12 @@
+Peppy Store | Prévia PS5
+Código novo desta edição sob GPL-3.0-or-later.
+O nome, a arte e o código de interface pertencem ao projeto Peppy Store.
+Fontes DejaVu conforme FONT_LICENSE.txt.
+Base nativa e biblioteca de compatibilidade de BlackBearReloaded e colaboradores.
+https://github.com/drakmor/ps5-native-app-boilerplate
+SHA-256 de Brad Conte, projeto crypto-algorithms.
+https://github.com/B-Con/crypto-algorithms
+Ferramenta de empacotamento de SvenGDK e colaboradores.
+https://github.com/SvenGDK/SharpProspero
+Código-fonte e versões das dependências
+https://github.com/akakakjajakaksk/ps4-store/tree/peppy-ps5-preview/ps5

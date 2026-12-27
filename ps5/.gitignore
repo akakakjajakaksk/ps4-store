@@ -1,6 +1,6 @@
-bin/
-obj/
 out/
 sce_sys/icon0.png
-Generated.cs
+catalog.h
+draw.h
+ui_assets.h
 __pycache__/
