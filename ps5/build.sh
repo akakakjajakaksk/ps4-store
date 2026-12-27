@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
+dotnet --version
 python3 generate.py
 sdk="$(mktemp -d)"
 trap 'rm -rf "$sdk"' EXIT
