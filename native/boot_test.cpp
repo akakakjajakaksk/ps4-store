@@ -38,6 +38,9 @@ enum CatalogControllerButton {
     CATALOG_OPTIONS = 1U << 12, CATALOG_R2 = 1U << 13,
     CATALOG_L2 = 1U << 14
 };
+#include "peppy_five_data.h"
+static bool fiveOpen = false, fiveZoom = false;
+static int fiveIndex = 0;
 #include "store_extensions.h"
 
 static int activeCategory = 0, downloadingApp = -1, installingApp = -1;
@@ -92,7 +95,7 @@ static void storeStopPremiumDownload() {
         if (downloadSnapshot().state == RUNNING) cancelDownload();
     }
 }
-static bool storeUiEditing() { return storePanel != STORE_PANEL_NONE || catalogSearch.open; }
+static bool storeUiEditing() { return fiveOpen || storePanel != STORE_PANEL_NONE || catalogSearch.open; }
 static bool storeSearchEditing() { return catalogSearch.open; }
 static void resetRemoteOperations() {
     memset(downloadedBytes + STORE_REMOTE_FIRST, 0, USER_CATALOG_MAX_ITEMS * sizeof(downloadedBytes[0]));
@@ -204,6 +207,23 @@ static int appIndex(int selected) {
 
 static bool handleCatalogController(uint32_t pressed, int& selected, bool& details, uint32_t held = 0) {
     if (storePanel != STORE_PANEL_NONE) return storePanelController(pressed, held);
+    if (fiveOpen) {
+        if (!pressed) return false;
+        if (pressed & CATALOG_L2) { fiveZoom = fiveOpen = false; }
+        else if (pressed & CATALOG_CIRCLE) {
+            if (fiveZoom) fiveZoom = false;
+            else fiveOpen = false;
+        } else if (pressed & CATALOG_CROSS) fiveZoom = !fiveZoom;
+        else if (!fiveZoom && (pressed & (CATALOG_UP|CATALOG_LEFT)))
+            fiveIndex = (fiveIndex + fiveCount - 1) % fiveCount;
+        else if (!fiveZoom && (pressed & (CATALOG_DOWN|CATALOG_RIGHT)))
+            fiveIndex = (fiveIndex + 1) % fiveCount;
+        return true;
+    }
+    if (!details && !catalogSearch.open && (pressed & CATALOG_L2)) {
+        fiveOpen = true;
+        return true;
+    }
     if (!catalogSearch.open && !details && (pressed & CATALOG_OPTIONS)) {
         storeOpenPanel(STORE_PANEL_SERVICES); return true;
     }
@@ -780,7 +800,9 @@ static const char* downloadErrorText(int code) {
     }
 }
 
+#include "peppy_five_view.h"
 static void drawStore(uint32_t* p, int selected, int padState) {
+    if (fiveOpen) { drawFive(p); return; }
     (void)padState;
     header(p);
     gradient(p, 72, 164, 1776, 380, 24, 0x80192540, 0x80121F34);
@@ -789,6 +811,7 @@ static void drawStore(uint32_t* p, int selected, int padState) {
     text(p, 108, 252, "Seu PS4.", FONT_HERO, WHITE);
     text(p, 108, 332, "Do seu jeito.", FONT_HERO, WHITE);
     text(p, 112, 444, "Homebrews e ferramentas em um só lugar.", FONT_BODY, 0x80B6C4DB);
+    pill(p, 836, 431, "L2   Catálogo de PS5", 0x8023334E, BLUE);
     pill(p, 1604, 482, "PEPPY ORIGINAL", 0x80111B2B, WHITE);
     roundRect(p, 112, 486, 1040, 42, 12, 0x8010192A);
     text(p, 130, 492, "R3  Buscar", FONT_SMALL, BLUE);
