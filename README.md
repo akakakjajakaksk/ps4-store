@@ -1,5 +1,9 @@
 # Peppy Store
 
+**Prévia de PS5** · [Controles, catálogo e limites da nova edição](PEPPY-PS5.md) · [Código nativo](ps5/)
+
+## Edição de PS4
+
 Loja nativa de PKGs para PS4 homebrew, com interface em português, visual preto e azul, arte Peppy, controle DualShock 4 e música FIGHT → ACENDAOFAROL. O aplicativo usa OpenOrbis e o instalador do console; seus downloads não usam servidores da PlayStation.
 
 - [Peppy Assets Updater](https://peppy-assets-updater.quick-chime-0602.chatgpt.site): página dedicada ao download da versão publicada da loja.
